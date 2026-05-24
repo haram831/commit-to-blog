@@ -4,6 +4,7 @@ import session from "express-session";
 import { env } from "./config/env.js";
 import { authRoutes } from "./routes/authRoutes.js";
 import { githubRoutes } from "./routes/githubRoutes.js";
+import { postRoutes } from "./routes/postRoutes.js";
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.get("/api/health", (_request, response) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/github", githubRoutes);
+app.use("/api/posts", postRoutes);
 
 const errorHandler: ErrorRequestHandler = (error, _request, response, _next) => {
   console.error(error);

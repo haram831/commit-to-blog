@@ -5,19 +5,26 @@ export type BlogPostStatus = "published" | "draft";
 export type BlogPost = {
   id: string;
   branch: string;
-  date: string;
-  title: string;
-  image: string;
-  excerpt: string;
+  commitShas?: string[];
   content?: string;
+  createdAt?: string;
+  date?: string;
+  title: string;
+  image?: string;
+  excerpt: string;
+  pullRequestNumber?: number;
+  repoFullName?: string;
   status: BlogPostStatus;
+  updatedAt?: string;
 };
 
-export type BlogPostCardProps = Pick<
-  BlogPost,
-  "branch" | "date" | "title" | "image" | "excerpt"
-> & {
+export type BlogPostCardProps = {
   additionalElement?: ReactNode;
+  branch: string;
+  date: string;
+  excerpt: string;
+  image: string;
+  title: string;
 };
 
 export type CommitSummary = {

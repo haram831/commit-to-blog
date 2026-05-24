@@ -6,9 +6,32 @@ import {
   getGitHubPullRequests,
   getGitHubRepositories,
 } from "../api/githubApi";
+import { createPost } from "../api/postApi";
 import type { GitHubBranch, GitHubCommit, GitHubPullRequest, GitHubRepository } from "../types";
 
-export function BlogPostComposer() {
+type BlogPostComposerProps = {
+  onSaved?: () => void;
+};
+
+function getDraftTitle(content: string, selectedRepository: GitHubRepository | null) {
+  const heading = content
+    .split("\n")
+    .map((line) => line.trim())
+    .find((line) => line.startsWith("# "));
+
+  return heading?.replace(/^#\s+/, "") || `${selectedRepository?.name ?? "GitHub"} 변경 사항 정리`;
+}
+
+function getDraftExcerpt(content: string) {
+  return content
+    .replace(/^#+\s+/gm, "")
+    .replace(/[-*]\s+/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 140);
+}
+
+export function BlogPostComposer({ onSaved }: BlogPostComposerProps) {
   const [branches, setBranches] = useState<GitHubBranch[]>([]);
   const [commits, setCommits] = useState<GitHubCommit[]>([]);
   const [draftContent, setDraftContent] = useState("");
@@ -21,6 +44,7 @@ export function BlogPostComposer() {
   const [selectedCommitShas, setSelectedCommitShas] = useState<string[]>([]);
   const [selectedPullNumber, setSelectedPullNumber] = useState<number | null>(null);
   const [selectedRepository, setSelectedRepository] = useState<GitHubRepository | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
 
   const filteredRepositories = useMemo(() => {
@@ -202,6 +226,35 @@ export function BlogPostComposer() {
     };
   }, [selectedBranch, selectedRepository]);
 
+  const handleSaveDraft = async () => {
+    if (!selectedRepository) {
+      setStatusMessage("저장할 저장소를 먼저 선택하세요.");
+      return;
+    }
+
+    setIsSaving(true);
+    setStatusMessage("");
+
+    try {
+      await createPost({
+        branch: selectedBranch || selectedRepository.defaultBranch,
+        commitShas: selectedCommitShas,
+        content: draftContent,
+        excerpt: getDraftExcerpt(draftContent),
+        pullRequestNumber: selectedPullNumber ?? undefined,
+        repoFullName: selectedRepository.fullName,
+        status: "draft",
+        title: getDraftTitle(draftContent, selectedRepository),
+      });
+      setStatusMessage("블로그 초안을 저장했습니다.");
+      onSaved?.();
+    } catch {
+      setStatusMessage("블로그 초안을 저장하지 못했습니다.");
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   return (
     <section className="myblog-composer" aria-label="Create blog post">
       <div className="myblog-composer-controls">
@@ -357,10 +410,20 @@ export function BlogPostComposer() {
       </div>
 
       <div className="myblog-composer-preview">
-        <button className="myblog-summary-button" type="button">
-          <Sparkles size={25} strokeWidth={2.2} aria-hidden="true" />
-          요약 생성
-        </button>
+        <div className="myblog-composer-actions">
+          <button className="myblog-summary-button" type="button">
+            <Sparkles size={25} strokeWidth={2.2} aria-hidden="true" />
+            요약 생성
+          </button>
+          <button
+            className="myblog-save-button"
+            type="button"
+            disabled={isSaving}
+            onClick={handleSaveDraft}
+          >
+            {isSaving ? "저장 중" : "저장하기"}
+          </button>
+        </div>
 
         <textarea
           className="myblog-summary-panel"
