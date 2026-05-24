@@ -1,5 +1,5 @@
-import { MyBlogPage } from "../pages/myBlog";
+import { LoginPage } from "../pages/login/LoginPage";
 
 export function App() {
-  return <MyBlogPage />;
+  return <LoginPage />;
 }
