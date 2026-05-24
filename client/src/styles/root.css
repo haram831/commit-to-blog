@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap");
+
+:root {
+  --blog-page-background:
+    radial-gradient(circle at 12% 4%, rgba(132, 255, 25, 0.95) 0, rgba(132, 255, 25, 0.72) 18%, transparent 42%),
+    radial-gradient(circle at 86% 9%, rgba(255, 128, 132, 0.88) 0, rgba(255, 128, 132, 0.62) 22%, transparent 46%),
+    radial-gradient(circle at 91% 65%, rgba(255, 248, 97, 0.82) 0, rgba(255, 248, 97, 0.58) 20%, transparent 44%),
+    radial-gradient(circle at 18% 90%, rgba(106, 123, 255, 0.9) 0, rgba(106, 123, 255, 0.68) 24%, transparent 48%),
+    linear-gradient(125deg, #91ff24 0%, #f1c9b9 38%, #fffef1 64%, #fff568 100%);
+  --text-color-black: #000000;
+  --text-color-gray: rgba(0, 0, 0, 0.5);
+  --text-color-blue: #0088ff;
+  --text-color-white: #ffffff;
+  --font-text: "Inter", "Noto Sans KR", sans-serif;
+  --text-bigtitle-font-size: 36px;
+  --text-bigtitle-font-weight: 700;
+  --text-subtitle-font-size: 24px;
+  --text-subtitle-font-weight: 400;
+  --text-explanation-font-size: 16px;
+  --text-explanation-font-weight: 400;
+  --text-extraInfo-font-size: 12px;
+  --text-extraInfo-font-weight: 400;
+  color: var(--text-color-black);
+  background: #e1e1e1;
+  font-family: "Inter", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.bigtitle {
+  font-family: var(--font-text);
+  font-size: var(--text-bigtitle-font-size);
+  font-weight: var(--text-bigtitle-font-weight);
+}
+
+.subtitle {
+  font-family: var(--font-text);
+  font-size: var(--text-subtitle-font-size);
+  font-weight: var(--text-subtitle-font-weight);
+}
+
+.explanation {
+  font-family: var(--font-text);
+  font-size: var(--text-explanation-font-size);
+  font-weight: var(--text-explanation-font-weight);
+}
+
+.extraInfo {
+  font-family: var(--font-text);
+  font-size: var(--text-extraInfo-font-size);
+  font-weight: var(--text-extraInfo-font-weight);
+}
