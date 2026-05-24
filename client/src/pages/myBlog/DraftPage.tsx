@@ -1,6 +1,7 @@
+import { useState } from "react";
 import raceConditionImage from "./assets/race-condition.jpg";
 import codeRefactorImage from "./assets/code-refactor.jpg";
-import { BlogPostCard, MyBlogHeader } from "./components";
+import { BlogPostCard, BlogPostComposer, MyBlogHeader } from "./components";
 import type { BlogNavItem, BlogPostCardProps } from "./components";
 
 const navItems: BlogNavItem[] = [
@@ -50,30 +51,42 @@ function DraftActions() {
 }
 
 export function DraftPage() {
+  const [isComposerOpen, setIsComposerOpen] = useState(false);
+
   return (
     <main className="myblog-page myblog-draft-page">
       <MyBlogHeader navItems={navItems} />
 
-      <section className="myblog-draft-toolbar" aria-labelledby="myblog-draft-title">
-        <div>
-          <h1 id="myblog-draft-title">임시 저장 글</h1>
-          <p>AI가 생성한 초안과 백업된 커밋 로그 목록입니다.</p>
-        </div>
+      {isComposerOpen ? (
+        <BlogPostComposer />
+      ) : (
+        <>
+          <section className="myblog-draft-toolbar" aria-labelledby="myblog-draft-title">
+            <div>
+              <h1 id="myblog-draft-title">임시 저장 글</h1>
+              <p>AI가 생성한 초안과 백업된 커밋 로그 목록입니다.</p>
+            </div>
 
-        <button className="myblog-create-button" type="button">
-          + 블로그 생성
-        </button>
-      </section>
+            <button
+              className="myblog-create-button"
+              type="button"
+              onClick={() => setIsComposerOpen(true)}
+            >
+              + 블로그 생성
+            </button>
+          </section>
 
-      <section className="myblog-post-grid" aria-label="Draft posts">
-        {draftPosts.map((post) => (
-          <BlogPostCard
-            additionalElement={<DraftActions />}
-            key={`${post.branch}-${post.title}`}
-            {...post}
-          />
-        ))}
-      </section>
+          <section className="myblog-post-grid" aria-label="Draft posts">
+            {draftPosts.map((post) => (
+              <BlogPostCard
+                additionalElement={<DraftActions />}
+                key={`${post.branch}-${post.title}`}
+                {...post}
+              />
+            ))}
+          </section>
+        </>
+      )}
     </main>
   );
 }

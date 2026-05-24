@@ -315,6 +315,219 @@
   transform: translateY(-1px);
 }
 
+.myblog-composer {
+  display: grid;
+  width: min(100% - 140px, 1300px);
+  grid-template-columns: minmax(360px, 500px) minmax(420px, 630px);
+  justify-content: space-between;
+  gap: clamp(48px, 7vw, 90px);
+  margin: 64px auto 0;
+  padding-bottom: 80px;
+}
+
+.myblog-composer-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.myblog-composer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.myblog-composer-field > span:first-child {
+  padding: 0 10px;
+  color: var(--text-color-black);
+  font-family: var(--font-text);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.myblog-composer-search,
+.myblog-composer-select {
+  display: flex;
+  min-height: 45px;
+  width: 100%;
+  align-items: center;
+  border-radius: 45px;
+  background: var(--text-color-white);
+}
+
+.myblog-composer-search {
+  gap: 10px;
+  padding: 10px 15px;
+  color: var(--text-color-gray);
+}
+
+.myblog-composer-search input {
+  min-width: 0;
+  flex: 1 1 auto;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-color-black);
+  font-family: var(--font-text);
+  font-size: var(--text-subtitle-font-size);
+  font-weight: var(--text-subtitle-font-weight);
+}
+
+.myblog-composer-search input::placeholder {
+  color: var(--text-color-gray);
+  opacity: 1;
+}
+
+.myblog-composer-select {
+  position: relative;
+  padding: 10px 15px;
+  justify-content: flex-end;
+}
+
+.myblog-composer-select select {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 10px 45px 10px 15px;
+  border: 0;
+  outline: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--text-color-black);
+  cursor: pointer;
+  font-family: var(--font-text);
+  font-size: var(--text-subtitle-font-size);
+}
+
+.myblog-composer-select svg {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  color: var(--text-color-gray);
+}
+
+.myblog-commit-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.myblog-commit-section h2 {
+  margin: 0;
+  padding: 0 10px;
+  color: var(--text-color-black);
+  font-family: var(--font-text);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.myblog-commit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.myblog-commit-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+}
+
+.myblog-commit-row input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #0d6fff;
+}
+
+.myblog-commit-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 3px 4px rgba(0, 0, 0, 0.2),
+    inset 0 20px 15px rgba(255, 255, 255, 0.25);
+}
+
+.myblog-commit-card strong {
+  overflow-wrap: anywhere;
+  color: var(--text-color-black);
+  font-family: var(--font-text);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.myblog-commit-card span {
+  color: var(--text-color-gray);
+  font-family: var(--font-text);
+  font-size: var(--text-explanation-font-size);
+  font-weight: var(--text-explanation-font-weight);
+  line-height: 1.2;
+}
+
+.myblog-composer-preview {
+  display: flex;
+  min-width: 0;
+  min-height: 626px;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-top: 0;
+}
+
+.myblog-summary-button {
+  display: inline-flex;
+  min-height: 45px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-left: auto;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--text-color-black);
+  color: var(--text-color-white);
+  cursor: pointer;
+  font-family: var(--font-text);
+  font-size: var(--text-explanation-font-size);
+  font-weight: var(--text-explanation-font-weight);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.myblog-summary-button:hover {
+  transform: translateY(-1px);
+}
+
+.myblog-summary-panel {
+  width: 100%;
+  min-height: 580px;
+  margin-top: 35px;
+  padding: 20px;
+  resize: vertical;
+  border: 0;
+  border-radius: 20px;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(2px);
+  color: var(--text-color-black);
+  font-family: var(--font-text);
+  font-size: var(--text-explanation-font-size);
+  font-weight: var(--text-explanation-font-weight);
+  line-height: 1;
+}
+
 @media (max-width: 1180px) {
   .myblog-header {
     min-height: 86px;
@@ -345,6 +558,19 @@
 
   .myblog-draft-toolbar {
     align-items: flex-start;
+  }
+
+  .myblog-composer {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .myblog-composer-preview {
+    min-height: auto;
+  }
+
+  .myblog-summary-panel {
+    min-height: 360px;
   }
 }
 
@@ -395,7 +621,8 @@
 
   .myblog-intro,
   .myblog-post-grid,
-  .myblog-draft-toolbar {
+  .myblog-draft-toolbar,
+  .myblog-composer {
     width: calc(100% - 40px);
   }
 
@@ -434,5 +661,38 @@
   .myblog-draft-action {
     min-height: 40px;
     font-size: 18px;
+  }
+
+  .myblog-composer {
+    margin-top: 34px;
+  }
+
+  .myblog-composer-controls {
+    gap: 32px;
+  }
+
+  .myblog-composer-search input,
+  .myblog-composer-select select {
+    font-size: 18px;
+  }
+
+  .myblog-commit-row {
+    gap: 12px;
+  }
+
+  .myblog-commit-card strong {
+    font-size: 22px;
+  }
+
+  .myblog-commit-card span {
+    font-size: 14px;
+  }
+
+  .myblog-summary-button {
+    margin-left: 0;
+  }
+
+  .myblog-summary-panel {
+    min-height: 320px;
   }
 }
