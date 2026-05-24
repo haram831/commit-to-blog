@@ -52,3 +52,40 @@ export type BlogNavItem = {
   to?: string;
   end?: boolean;
 };
+
+export type GitHubRepository = {
+  defaultBranch: string;
+  fullName: string;
+  htmlUrl: string;
+  id: number;
+  name: string;
+  owner: string;
+  private: boolean;
+  updatedAt: string;
+};
+
+export type GitHubBranch = {
+  commitSha: string;
+  name: string;
+};
+
+export type GitHubCommit = {
+  author: string;
+  date: string;
+  htmlUrl: string;
+  message: string;
+  sha: string;
+  title: string;
+};
+
+export type GitHubPullRequest = {
+  author: string;
+  baseBranch: string;
+  body: string;
+  headBranch: string;
+  htmlUrl: string;
+  number: number;
+  state: string;
+  title: string;
+  updatedAt: string;
+};

@@ -1,49 +1,181 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, Search, Sparkles } from "lucide-react";
-import type { CommitSummary } from "../types";
+import { getGitHubBranches, getGitHubCommits, getGitHubRepositories } from "../api/githubApi";
+import type { GitHubBranch, GitHubCommit, GitHubRepository } from "../types";
 
-const recentCommits: CommitSummary[] = [
+const fallbackCommits: GitHubCommit[] = [
   {
     author: "gaearon",
-    branch: "main",
     date: "2023-10-29",
-    id: "fix-user-login-bug",
-    selected: true,
+    htmlUrl: "",
+    message: "Fix user login bug",
+    sha: "fix-user-login-bug",
     title: "Fix user login bug",
   },
   {
     author: "octocat",
-    branch: "main",
     date: "2023-10-28",
-    id: "update-readme-setup",
-    selected: true,
+    htmlUrl: "",
+    message: "Update README with setup instructions",
+    sha: "update-readme-setup",
     title: "Update README with setup instructions",
   },
   {
     author: "torvalds",
-    branch: "develop",
     date: "2023-10-23",
-    id: "refactor-authentication-module",
-    selected: true,
+    htmlUrl: "",
+    message: "Refactor authentication module",
+    sha: "refactor-authentication-module",
     title: "Refactor authentication module",
   },
 ];
 
-const branches = ["main", "develop", "feature/api-sync"];
+const fallbackBranches: GitHubBranch[] = [
+  { commitSha: "", name: "main" },
+  { commitSha: "", name: "develop" },
+  { commitSha: "", name: "feature/api-sync" },
+];
 
 export function BlogPostComposer() {
+  const [branches, setBranches] = useState<GitHubBranch[]>(fallbackBranches);
+  const [commits, setCommits] = useState<GitHubCommit[]>(fallbackCommits);
   const [isBranchOpen, setIsBranchOpen] = useState(false);
+  const [isRepoOpen, setIsRepoOpen] = useState(false);
+  const [repositories, setRepositories] = useState<GitHubRepository[]>([]);
+  const [repositoryQuery, setRepositoryQuery] = useState("");
   const [selectedBranch, setSelectedBranch] = useState("");
+  const [selectedRepository, setSelectedRepository] = useState<GitHubRepository | null>(null);
+  const [statusMessage, setStatusMessage] = useState("");
+
+  const filteredRepositories = useMemo(() => {
+    const query = repositoryQuery.trim().toLowerCase();
+
+    if (!query) {
+      return repositories.slice(0, 8);
+    }
+
+    return repositories
+      .filter((repository) => repository.fullName.toLowerCase().includes(query))
+      .slice(0, 8);
+  }, [repositories, repositoryQuery]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    getGitHubRepositories()
+      .then((nextRepositories) => {
+        if (!isMounted) {
+          return;
+        }
+
+        setRepositories(nextRepositories);
+        setStatusMessage("");
+      })
+      .catch(() => {
+        if (isMounted) {
+          setStatusMessage("GitHub 로그인 후 저장소 목록을 불러올 수 있습니다.");
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!selectedRepository) {
+      return;
+    }
+
+    let isMounted = true;
+
+    getGitHubBranches(selectedRepository.owner, selectedRepository.name)
+      .then((nextBranches) => {
+        if (!isMounted) {
+          return;
+        }
+
+        setBranches(nextBranches.length > 0 ? nextBranches : fallbackBranches);
+        setSelectedBranch(selectedRepository.defaultBranch);
+      })
+      .catch(() => {
+        if (isMounted) {
+          setBranches(fallbackBranches);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [selectedRepository]);
+
+  useEffect(() => {
+    if (!selectedRepository || !selectedBranch) {
+      return;
+    }
+
+    let isMounted = true;
+
+    getGitHubCommits(selectedRepository.owner, selectedRepository.name, selectedBranch)
+      .then((nextCommits) => {
+        if (isMounted) {
+          setCommits(nextCommits.length > 0 ? nextCommits : fallbackCommits);
+        }
+      })
+      .catch(() => {
+        if (isMounted) {
+          setCommits(fallbackCommits);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [selectedBranch, selectedRepository]);
 
   return (
     <section className="myblog-composer" aria-label="Create blog post">
       <div className="myblog-composer-controls">
         <label className="myblog-composer-field">
           <span>저장소 검색</span>
-          <span className="myblog-composer-search">
-            <Search size={30} strokeWidth={2} aria-hidden="true" />
-            <input type="search" placeholder="Repository name..." />
-          </span>
+          <div className="myblog-repo-search">
+            <span className="myblog-composer-search">
+              <Search size={30} strokeWidth={2} aria-hidden="true" />
+              <input
+                type="search"
+                placeholder="Repository name..."
+                value={repositoryQuery}
+                onChange={(event) => {
+                  setRepositoryQuery(event.target.value);
+                  setIsRepoOpen(true);
+                }}
+                onFocus={() => setIsRepoOpen(true)}
+              />
+            </span>
+
+            {isRepoOpen && filteredRepositories.length > 0 ? (
+              <div className="myblog-repo-options" role="listbox" aria-label="Repositories">
+                {filteredRepositories.map((repository) => (
+                  <button
+                    className="myblog-repo-option"
+                    type="button"
+                    role="option"
+                    aria-selected={repository.fullName === selectedRepository?.fullName}
+                    key={repository.id}
+                    onClick={() => {
+                      setSelectedRepository(repository);
+                      setRepositoryQuery(repository.fullName);
+                      setIsRepoOpen(false);
+                    }}
+                  >
+                    <strong>{repository.fullName}</strong>
+                    <span>{repository.private ? "Private" : "Public"}</span>
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          {statusMessage ? <span className="myblog-composer-status">{statusMessage}</span> : null}
         </label>
 
         <label className="myblog-composer-field">
@@ -69,20 +201,20 @@ export function BlogPostComposer() {
                 {branches.map((branch) => (
                   <button
                     className={
-                      branch === selectedBranch
+                      branch.name === selectedBranch
                         ? "myblog-branch-option is-selected"
                         : "myblog-branch-option"
                     }
                     type="button"
                     role="option"
-                    aria-selected={branch === selectedBranch}
-                    key={branch}
+                    aria-selected={branch.name === selectedBranch}
+                    key={branch.name}
                     onClick={() => {
-                      setSelectedBranch(branch);
+                      setSelectedBranch(branch.name);
                       setIsBranchOpen(false);
                     }}
                   >
-                    {branch}
+                    {branch.name}
                   </button>
                 ))}
               </div>
@@ -93,13 +225,13 @@ export function BlogPostComposer() {
         <div className="myblog-commit-section">
           <h2>최근 커밋</h2>
           <div className="myblog-commit-list">
-            {recentCommits.map((commit) => (
-              <label className="myblog-commit-row" key={`${commit.author}-${commit.date}`}>
-                <input type="checkbox" defaultChecked={commit.selected} />
+            {commits.map((commit, index) => (
+              <label className="myblog-commit-row" key={commit.sha}>
+                <input type="checkbox" defaultChecked={index === 0} />
                 <span className="myblog-commit-card">
                   <strong>{commit.title}</strong>
                   <span>
-                    {commit.author} - {commit.date}
+                    {commit.author} - {commit.date.slice(0, 10)}
                   </span>
                 </span>
               </label>
