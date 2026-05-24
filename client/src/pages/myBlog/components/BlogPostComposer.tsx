@@ -51,12 +51,10 @@ export function BlogPostComposer({ onSaved }: BlogPostComposerProps) {
     const query = repositoryQuery.trim().toLowerCase();
 
     if (!query) {
-      return repositories.slice(0, 8);
+      return repositories;
     }
 
-    return repositories
-      .filter((repository) => repository.fullName.toLowerCase().includes(query))
-      .slice(0, 8);
+    return repositories.filter((repository) => repository.fullName.toLowerCase().includes(query));
   }, [repositories, repositoryQuery]);
 
   const selectedCommits = useMemo(
