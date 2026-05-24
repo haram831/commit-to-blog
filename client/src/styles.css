@@ -102,7 +102,7 @@ button {
   padding: 20px 38px 20px 20px;
   cursor: pointer;
   overflow: hidden;
-  border: 2px solid #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.5);
   border-radius: 100px;
   background: rgba(241, 241, 241, 0.5);
   box-shadow:
