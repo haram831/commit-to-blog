@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ChevronDown, Search, Sparkles } from "lucide-react";
 
 type CommitItem = {
@@ -28,7 +29,12 @@ const recentCommits: CommitItem[] = [
   },
 ];
 
+const branches = ["main", "develop", "feature/api-sync"];
+
 export function BlogPostComposer() {
+  const [isBranchOpen, setIsBranchOpen] = useState(false);
+  const [selectedBranch, setSelectedBranch] = useState("");
+
   return (
     <section className="myblog-composer" aria-label="Create blog post">
       <div className="myblog-composer-controls">
@@ -42,15 +48,46 @@ export function BlogPostComposer() {
 
         <label className="myblog-composer-field">
           <span>브랜치 선택</span>
-          <span className="myblog-composer-select">
-            <select aria-label="Branch">
-              <option value="" />
-              <option value="main">main</option>
-              <option value="develop">develop</option>
-              <option value="feature/api-sync">feature/api-sync</option>
-            </select>
-            <ChevronDown size={30} strokeWidth={1.8} aria-hidden="true" />
-          </span>
+          <div className="myblog-branch-select">
+            <button
+              className={
+                selectedBranch
+                  ? "myblog-branch-select-trigger has-value"
+                  : "myblog-branch-select-trigger"
+              }
+              type="button"
+              aria-expanded={isBranchOpen}
+              aria-haspopup="listbox"
+              onClick={() => setIsBranchOpen((current) => !current)}
+            >
+              <span>{selectedBranch || "Branch name..."}</span>
+              <ChevronDown size={30} strokeWidth={1.8} aria-hidden="true" />
+            </button>
+
+            {isBranchOpen ? (
+              <div className="myblog-branch-options" role="listbox" aria-label="Branch">
+                {branches.map((branch) => (
+                  <button
+                    className={
+                      branch === selectedBranch
+                        ? "myblog-branch-option is-selected"
+                        : "myblog-branch-option"
+                    }
+                    type="button"
+                    role="option"
+                    aria-selected={branch === selectedBranch}
+                    key={branch}
+                    onClick={() => {
+                      setSelectedBranch(branch);
+                      setIsBranchOpen(false);
+                    }}
+                  >
+                    {branch}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
         </label>
 
         <div className="myblog-commit-section">

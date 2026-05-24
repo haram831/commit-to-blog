@@ -346,8 +346,7 @@
   line-height: 1.25;
 }
 
-.myblog-composer-search,
-.myblog-composer-select {
+.myblog-composer-search {
   display: flex;
   min-height: 45px;
   width: 100%;
@@ -379,34 +378,95 @@
   opacity: 1;
 }
 
-.myblog-composer-select {
+.myblog-branch-select {
   position: relative;
-  padding: 10px 15px;
-  justify-content: flex-end;
+  width: 100%;
 }
 
-.myblog-composer-select select {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+.myblog-branch-select-trigger {
+  display: flex;
   width: 100%;
-  height: 100%;
+  min-height: 45px;
+  align-items: center;
+  justify-content: space-between;
   padding: 10px 45px 10px 15px;
   border: 0;
-  outline: 0;
-  appearance: none;
-  background: transparent;
+  border-radius: 45px;
+  background: rgba(255, 255, 255, 0.86);
   color: var(--text-color-black);
   cursor: pointer;
   font-family: var(--font-text);
   font-size: var(--text-subtitle-font-size);
+  font-weight: var(--text-subtitle-font-weight);
+  line-height: 1.2;
+  text-align: left;
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.08),
+    inset 0 10px 12px rgba(255, 255, 255, 0.35);
 }
 
-.myblog-composer-select svg {
-  position: relative;
-  z-index: 2;
-  pointer-events: none;
+.myblog-branch-select-trigger span {
+  overflow: hidden;
   color: var(--text-color-gray);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.myblog-branch-select-trigger.has-value span {
+  color: var(--text-color-black);
+}
+
+.myblog-branch-select-trigger svg {
+  flex: 0 0 auto;
+  color: var(--text-color-gray);
+}
+
+.myblog-branch-options {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.54);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.16),
+    inset 0 14px 20px rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(12px);
+}
+
+.myblog-branch-option {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--text-color-black);
+  cursor: pointer;
+  font-family: var(--font-text);
+  font-size: var(--text-explanation-font-size);
+  font-weight: var(--text-explanation-font-weight);
+  line-height: 1.2;
+  text-align: left;
+}
+
+.myblog-branch-option:hover,
+.myblog-branch-option.is-selected {
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.08),
+    inset 0 8px 10px rgba(255, 255, 255, 0.32);
+}
+
+.myblog-branch-option.is-selected {
+  color: var(--text-color-blue);
 }
 
 .myblog-commit-section {
@@ -672,7 +732,7 @@
   }
 
   .myblog-composer-search input,
-  .myblog-composer-select select {
+  .myblog-branch-select-trigger {
     font-size: 18px;
   }
 
