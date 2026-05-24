@@ -1,19 +1,7 @@
-import { CircleUserRound } from "lucide-react";
 import raceConditionImage from "./assets/race-condition.jpg";
 import codeRefactorImage from "./assets/code-refactor.jpg";
-
-type BlogNavItem = {
-  label: string;
-  active?: boolean;
-};
-
-type BlogPostCard = {
-  branch: string;
-  date: string;
-  title: string;
-  image: string;
-  excerpt: string;
-};
+import { BlogPostCard, MyBlogHeader } from "./components";
+import type { BlogNavItem, BlogPostCardProps } from "./components";
 
 const navItems: BlogNavItem[] = [
   { label: "My blog", active: true },
@@ -21,7 +9,7 @@ const navItems: BlogNavItem[] = [
   { label: "Setting" },
 ];
 
-const posts: BlogPostCard[] = [
+const posts: BlogPostCardProps[] = [
   {
     branch: "feature/api-sync",
     date: "2024.05.21",
@@ -48,62 +36,10 @@ const posts: BlogPostCard[] = [
   },
 ];
 
-function MenuMark() {
-  return (
-    <span className="myblog-menu-mark" aria-hidden="true">
-      <span />
-      <span />
-      <span />
-    </span>
-  );
-}
-
-function MyBlogHeader() {
-  return (
-    <header className="myblog-header">
-      <div className="myblog-brand">
-        <MenuMark />
-        <span className="myblog-brand-title">Smart blog</span>
-      </div>
-
-      <nav className="myblog-nav" aria-label="Blog sections">
-        {navItems.map((item) => (
-          <button
-            className={item.active ? "myblog-nav-item is-active" : "myblog-nav-item"}
-            type="button"
-            key={item.label}
-            aria-current={item.active ? "page" : undefined}
-          >
-            {item.label}
-          </button>
-        ))}
-      </nav>
-
-      <button className="myblog-profile-button" type="button" aria-label="Profile">
-        <CircleUserRound size={50} strokeWidth={2.5} aria-hidden="true" />
-      </button>
-    </header>
-  );
-}
-
-function BlogPostCard({ branch, date, title, image, excerpt }: BlogPostCard) {
-  return (
-    <article className="myblog-post-card">
-      <div className="myblog-post-meta">
-        <span className="myblog-branch">{branch}</span>
-        <time dateTime={date.replaceAll(".", "-")}>{date}</time>
-      </div>
-      <h2>{title}</h2>
-      <img className="myblog-post-image" src={image} alt="" loading="lazy" />
-      <p>{excerpt}</p>
-    </article>
-  );
-}
-
 export function MyBlogPage() {
   return (
     <main className="myblog-page">
-      <MyBlogHeader />
+      <MyBlogHeader navItems={navItems} />
 
       <section className="myblog-intro" aria-labelledby="myblog-title">
         <h1 id="myblog-title">인삿말</h1>
