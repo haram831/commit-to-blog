@@ -7,7 +7,7 @@ import type {
   GitHubPullRequestResponse,
   GitHubRepositoryResponse,
 } from "../types/github.js";
-import { githubRequest } from "../utils/githubRequest.js";
+import { githubPaginatedRequest, githubRequest } from "../utils/githubRequest.js";
 
 export const githubRoutes = Router();
 
@@ -15,12 +15,13 @@ githubRoutes.use(requireAuth);
 
 githubRoutes.get("/repos", async (request, response, next) => {
   try {
-    const repos = await githubRequest<GitHubRepositoryResponse[]>("/user/repos", {
+    const repos = await githubPaginatedRequest<GitHubRepositoryResponse>("/user/repos", {
       accessToken: request.session.githubAccessToken!,
       query: new URLSearchParams({
-        affiliation: "owner,collaborator,organization_member",
+        affiliation: "owner",
         per_page: "100",
         sort: "updated",
+        visibility: "all",
       }),
     });
 
@@ -43,7 +44,7 @@ githubRoutes.get("/repos", async (request, response, next) => {
 
 githubRoutes.get("/repos/:owner/:repo/branches", async (request, response, next) => {
   try {
-    const branches = await githubRequest<GitHubBranchResponse[]>(
+    const branches = await githubPaginatedRequest<GitHubBranchResponse>(
       `/repos/${request.params.owner}/${request.params.repo}/branches`,
       {
         accessToken: request.session.githubAccessToken!,
@@ -97,11 +98,11 @@ githubRoutes.get("/repos/:owner/:repo/commits", async (request, response, next) 
 githubRoutes.get("/repos/:owner/:repo/pulls", async (request, response, next) => {
   try {
     const state = String(request.query.state ?? "open");
-    const pulls = await githubRequest<GitHubPullRequestResponse[]>(
+    const pulls = await githubPaginatedRequest<GitHubPullRequestResponse>(
       `/repos/${request.params.owner}/${request.params.repo}/pulls`,
       {
         accessToken: request.session.githubAccessToken!,
-        query: new URLSearchParams({ per_page: "30", state }),
+        query: new URLSearchParams({ per_page: "100", state }),
       },
     );
 
