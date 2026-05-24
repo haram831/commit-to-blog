@@ -1,4 +1,4 @@
-import GithubLogo from "../shared/components/icons/GitHub_logo.svg";
+import GithubLogo from "../../shared/components/icons/GitHub_logo.svg";
 import type { CSSProperties } from "react";
 
 type TechPill = {
