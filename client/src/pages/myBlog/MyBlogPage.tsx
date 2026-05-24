@@ -4,8 +4,8 @@ import { BlogPostCard, MyBlogHeader } from "./components";
 import type { BlogNavItem, BlogPostCardProps } from "./components";
 
 const navItems: BlogNavItem[] = [
-  { label: "My blog", active: true },
-  { label: "Draft" },
+  { label: "My blog", active: true, to: "/my-blog", end: true },
+  { label: "Draft", to: "/my-blog/draft" },
   { label: "Setting" },
 ];
 

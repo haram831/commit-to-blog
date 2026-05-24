@@ -337,6 +337,8 @@ button {
 }
 
 .myblog-nav-item {
+  display: inline-flex;
+  align-items: center;
   border: 0;
   background: transparent;
   color: rgba(0, 0, 0, 0.5);
@@ -344,6 +346,7 @@ button {
   font-size: 28px;
   font-weight: 600;
   line-height: 1.2;
+  text-decoration: none;
   white-space: nowrap;
 }
 
@@ -472,6 +475,102 @@ button {
   -webkit-line-clamp: 3;
 }
 
+.myblog-draft-toolbar {
+  display: flex;
+  width: min(100% - 88px, 1300px);
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 72px auto 0;
+  padding: 0 10px;
+}
+
+.myblog-draft-toolbar h1 {
+  margin: 0;
+  font-family: "Inter", "Noto Sans KR", sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.myblog-draft-toolbar p {
+  margin: 10px 0 0;
+  font-family: "Inter", "Noto Sans KR", sans-serif;
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.myblog-create-button {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 29px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.2),
+    inset 0 10px 10px rgba(255, 255, 255, 0.25);
+  color: #000000;
+  cursor: pointer;
+  font-family: "Inter", "Noto Sans KR", sans-serif;
+  font-size: 24px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.myblog-create-button:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.myblog-draft-page .myblog-post-card {
+  min-height: 450px;
+}
+
+.myblog-draft-actions {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 30px;
+  margin-top: auto;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.2));
+}
+
+.myblog-draft-action {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  min-height: 42px;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 29px;
+  box-shadow: inset 0 10px 15px rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  font-family: "Inter", "Noto Sans KR", sans-serif;
+  font-size: 20px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.myblog-draft-action-edit {
+  background: #000000;
+  color: #ffffff;
+}
+
+.myblog-draft-action-post {
+  background: #ffffff;
+  color: #000000;
+}
+
+.myblog-draft-action:hover {
+  transform: translateY(-1px);
+}
+
 @media (max-width: 1180px) {
   .myblog-header {
     min-height: 86px;
@@ -498,6 +597,10 @@ button {
   .myblog-post-grid {
     grid-template-columns: repeat(2, minmax(0, 400px));
     justify-content: start;
+  }
+
+  .myblog-draft-toolbar {
+    align-items: flex-start;
   }
 }
 
@@ -547,7 +650,8 @@ button {
   }
 
   .myblog-intro,
-  .myblog-post-grid {
+  .myblog-post-grid,
+  .myblog-draft-toolbar {
     width: calc(100% - 40px);
   }
 
@@ -572,5 +676,35 @@ button {
 
   .myblog-post-card {
     min-height: auto;
+  }
+
+  .myblog-draft-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 42px;
+    padding: 0;
+  }
+
+  .myblog-draft-toolbar h1 {
+    font-size: 30px;
+  }
+
+  .myblog-draft-toolbar p {
+    font-size: 19px;
+  }
+
+  .myblog-create-button {
+    align-self: flex-start;
+    min-height: 40px;
+    font-size: 18px;
+  }
+
+  .myblog-draft-actions {
+    gap: 20px;
+  }
+
+  .myblog-draft-action {
+    min-height: 40px;
+    font-size: 18px;
   }
 }
