@@ -1,7 +1,7 @@
 import raceConditionImage from "./assets/race-condition.jpg";
 import codeRefactorImage from "./assets/code-refactor.jpg";
 import { BlogPostCard, MyBlogHeader } from "./components";
-import type { BlogNavItem, BlogPostCardProps } from "./components";
+import type { BlogNavItem, BlogPostCardProps } from "./types";
 
 const navItems: BlogNavItem[] = [
   { label: "My blog", active: true, to: "/my-blog", end: true },

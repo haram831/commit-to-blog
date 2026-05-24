@@ -1,12 +1,6 @@
 import { CircleUserRound } from "lucide-react";
 import { NavLink } from "react-router-dom";
-
-export type BlogNavItem = {
-  label: string;
-  active?: boolean;
-  to?: string;
-  end?: boolean;
-};
+import type { BlogNavItem } from "../types";
 
 type MyBlogHeaderProps = {
   navItems: BlogNavItem[];

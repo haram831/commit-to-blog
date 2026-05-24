@@ -1,13 +1,4 @@
-import type { ReactNode } from "react";
-
-export type BlogPostCardProps = {
-  branch: string;
-  date: string;
-  title: string;
-  image: string;
-  excerpt: string;
-  additionalElement?: ReactNode;
-};
+import type { BlogPostCardProps } from "../types";
 
 export function BlogPostCard({
   branch,

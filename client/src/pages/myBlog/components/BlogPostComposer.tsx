@@ -1,29 +1,29 @@
 import { useState } from "react";
 import { ChevronDown, Search, Sparkles } from "lucide-react";
+import type { CommitSummary } from "../types";
 
-type CommitItem = {
-  author: string;
-  date: string;
-  selected?: boolean;
-  title: string;
-};
-
-const recentCommits: CommitItem[] = [
+const recentCommits: CommitSummary[] = [
   {
     author: "gaearon",
+    branch: "main",
     date: "2023-10-29",
+    id: "fix-user-login-bug",
     selected: true,
     title: "Fix user login bug",
   },
   {
     author: "octocat",
+    branch: "main",
     date: "2023-10-28",
+    id: "update-readme-setup",
     selected: true,
     title: "Update README with setup instructions",
   },
   {
     author: "torvalds",
+    branch: "develop",
     date: "2023-10-23",
+    id: "refactor-authentication-module",
     selected: true,
     title: "Refactor authentication module",
   },
